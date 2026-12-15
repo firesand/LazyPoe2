@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import WaylandOverlay from "./views/WaylandOverlay.vue";
+import { linux } from "./kde";
 import AppTooltip from "./components/AppTooltip.vue";
 import MainView from "./views/MainView.vue";
 import OverlayView from "./views/OverlayView.vue";
@@ -8,7 +10,8 @@ const isOverlay = new URLSearchParams(window.location.search).get("view") === "o
 </script>
 
 <template>
-  <OverlayView v-if="isOverlay" />
+  <WaylandOverlay v-if="isOverlay && linux" />
+  <OverlayView v-else-if="isOverlay" />
   <MainView v-else />
   <AppTooltip />
 </template>

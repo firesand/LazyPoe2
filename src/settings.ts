@@ -36,6 +36,7 @@ export function applyTextColors(colors: Settings["textColors"] | undefined) {
 }
 
 export interface Settings {
+  kde?: import("./kde").KdeSettings;
   shortcuts: {
     modCheck: Binding;
     modCheckSticky: Binding;

@@ -1,18 +1,30 @@
 mod crash;
+#[cfg(windows)]
 mod diagnostics;
+#[cfg(windows)]
 mod hot_corner;
+#[cfg(windows)]
 mod hotkeys;
+#[cfg(windows)]
 mod item_copy;
+#[cfg(target_os = "linux")]
+mod linux;
+#[cfg(target_os = "linux")]
+pub use linux::run;
 mod log;
+#[cfg(windows)]
 mod overlay;
 mod prices;
 mod settings;
 mod supporter;
 mod tray;
+#[cfg(windows)]
 mod win;
 
 use serde::Serialize;
+#[cfg(windows)]
 use tauri::{AppHandle, Emitter};
+#[cfg(windows)]
 use tauri_plugin_global_shortcut::ShortcutState;
 
 /// Event sent to the frontend after each mod check.
@@ -27,18 +39,23 @@ enum ItemCopyEvent {
 /// A mod check closer than this to the previous trigger is the same key press repeated (key
 /// repeat, or mouse software that repeats a key while its button is held): ignored, so one
 /// press makes one copy. Each ignored repeat extends the wait, so a held key fires once.
+#[cfg(windows)]
 const REPEAT_WINDOW: std::time::Duration = std::time::Duration::from_millis(400);
+#[cfg(windows)]
 static LAST_TRIGGER: std::sync::Mutex<Option<std::time::Instant>> = std::sync::Mutex::new(None);
 /// The mod check shortcut is still being repeated (mouse software repeating a key while its
 /// button is held): counts as held, so the overlay stays open.
+#[cfg(windows)]
 pub fn mod_check_repeating() -> bool {
     LAST_TRIGGER.lock().unwrap_or_else(|e| e.into_inner()).is_some_and(|at| at.elapsed() < REPEAT_WINDOW)
 }
 
 /// A copy is in progress: another one would fight over the clipboard.
+#[cfg(windows)]
 static COPYING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// `sticky`: the overlay doesn't close when the mouse moves away (Escape or a click outside do).
+#[cfg(windows)]
 pub fn on_mod_check(app: &AppHandle, sticky: bool) {
     if !win::is_game_focused() {
         return;
@@ -74,7 +91,7 @@ pub fn on_mod_check(app: &AppHandle, sticky: bool) {
     });
 }
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
+#[cfg(windows)]
 pub fn run() {
     tauri::Builder::default()
         // Must be the first plugin: a second launch just shows the running copy's window.

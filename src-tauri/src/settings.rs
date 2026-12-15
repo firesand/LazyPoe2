@@ -40,14 +40,17 @@ impl Binding {
         Self { code: String::new(), vk: 0, modifiers: Vec::new(), label: "Not set".into() }
     }
 
+    #[cfg(windows)]
     pub fn is_set(&self) -> bool {
         !self.code.is_empty()
     }
 
+    #[cfg(windows)]
     pub fn is_mouse(&self) -> bool {
         self.code.starts_with("Mouse")
     }
 
+    #[cfg(windows)]
     pub fn has(&self, modifier: &str) -> bool {
         self.modifiers.iter().any(|m| m == modifier)
     }
@@ -180,6 +183,8 @@ pub const BASIC_CURRENCIES: [&str; 5] = ["transmute", "aug", "regal", "alch", "e
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
+    #[cfg(target_os = "linux")]
+    pub kde: crate::linux::KdeSettings,
     pub shortcuts: Shortcuts,
     pub overlay: OverlaySettings,
     pub hot_corner: HotCorner,
@@ -208,6 +213,8 @@ pub struct SupporterCode {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            #[cfg(target_os = "linux")]
+            kde: crate::linux::KdeSettings::default(),
             shortcuts: Shortcuts::default(),
             overlay: OverlaySettings::default(),
             hot_corner: HotCorner::default(),

@@ -1,3 +1,4 @@
 // Public links of the project.
-export const REPO_URL = "https://github.com/andyanthoine/LazyPoe2";
+import { linux } from "./kde";
+export const REPO_URL = linux ? "https://github.com/firesand/LazyPoe2" : "https://github.com/andyanthoine/LazyPoe2";
 export const DONATE_URL = "https://paypal.me/ANTHOINEAndy";

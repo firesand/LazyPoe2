@@ -2,6 +2,9 @@
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { applyLanguage, t } from "../i18n";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { linux } from "../kde";
+import KdeControls from "../components/KdeControls.vue";
+import GearAdvisor from "../components/GearAdvisor.vue";
 import ItemView from "../components/ItemView.vue";
 import ShortcutSettings from "../components/ShortcutSettings.vue";
 import CurrencySettings from "../components/CurrencySettings.vue";
@@ -55,7 +58,7 @@ let unlistenOptions: UnlistenFn | undefined;
 onMounted(async () => {
   try {
     settings.value = await getSettings();
-    dailyUpdateCheck();
+    if (!linux) dailyUpdateCheck();
     refreshPrices(settings.value.prices);
     refreshModData();
     refreshSupporter();
@@ -72,7 +75,9 @@ onMounted(async () => {
       if (payload.status === "copied") showItem(payload.text);
       else error.value = payload.error;
     });
-  } catch {
+    if (linux) await invoke("linux_ready");
+  } catch (e) {
+    if (linux && "__TAURI_INTERNALS__" in window) error.value = String(e);
     // Running in a plain browser (frontend development): no Tauri events.
   }
 });
@@ -94,7 +99,8 @@ onUnmounted(() => {
     </div>
     <template v-if="optionsOpen">
       <h1 class="options-title">{{ t("Options") }}</h1>
-      <ShortcutSettings />
+      <KdeControls v-if="linux" :settings="settings" options />
+      <ShortcutSettings v-else />
       <WindowSettings />
       <OverlaySettings />
       <CurrencySettings />
@@ -103,16 +109,19 @@ onUnmounted(() => {
       <AboutSettings :start-unlock="enterCode" />
     </template>
     <template v-else>
-    <p class="hint">
+    <KdeControls v-if="linux" :settings="settings" :current-item="item" :options="false" />
+    <p v-else class="hint">
       {{
         t(
           "Hover an item in Path of Exile 2 and press the mod check shortcut. The overlay closes when you click next to it, move the mouse away (hold the keep-open key or the shortcut to prevent it), use the close shortcut, or leave the game. With the “stays open” mod check, moving the mouse away doesn't close it. Pin it to keep it open, move it and resize it.",
         )
       }}
     </p>
-    <p class="hint">{{ t("Mod data: RePoE PoE2 {version} ({date})", { version: modDataVersion.version, date: modDataVersion.date }) }}</p>
+    <p class="hint data">{{ t("Mod data: RePoE PoE2 {version} ({date})", { version: modDataVersion.version, date: modDataVersion.date }) }}</p>
 
     <p v-if="error" class="error">{{ error }}</p>
+    <button v-if="item && linux" class="clear" @click="item = null; pasted = ''; error = null">Back to saved gear</button>
+    <GearAdvisor v-if="linux" :show-chances="settings?.showChances" :item="item" />
     <ItemView v-if="item" :item="item" currency-bar :default-currencies="settings?.defaultCurrencies" :show-chances="settings?.showChances"
       :price-units="settings?.prices?.enabled ? settings.prices.units : []" />
 
@@ -123,7 +132,7 @@ onUnmounted(() => {
     </details>
     </template>
   </main>
-  <DonateBar v-if="!supporter" @enter-code="openCodeForm" />
+  <DonateBar v-if="!linux && !supporter" @enter-code="openCodeForm" />
   <CrashDialog />
   </div>
 </template>
@@ -141,6 +150,8 @@ onUnmounted(() => {
 .error { color: #e07a5f; }
 .options-title { font-size: 1.25rem; color: #d8b36a; margin: 0 0 0.4rem; }
 .debug { margin-top: 1.5rem; color: #a59d8a; }
-.debug textarea { width: 100%; margin: 0.5rem 0; background: #1e1a15; color: #e8e2d0; border: 1px solid #3a342a; }
-.debug button { background: #3a342a; color: #e8e2d0; border: 1px solid #6b604c; padding: 0.3rem 0.8rem; cursor: pointer; }
+.debug textarea { box-sizing:border-box; width: 100%; margin: 0.5rem 0; background: #1e1a15; color: #e8e2d0; border: 1px solid #3a342a; }
+.data { font-size:.83rem; }
+.clear { margin:.4rem 0; }
+.debug button, .clear { background: #3a342a; color: #e8e2d0; border: 1px solid #6b604c; padding: 0.3rem 0.8rem; cursor: pointer; }
 </style>

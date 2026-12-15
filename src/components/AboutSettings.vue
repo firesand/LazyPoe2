@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { linux } from "../kde";
 import { onMounted, onUnmounted, ref, watch } from "vue";
 import { invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
@@ -77,10 +78,18 @@ onUnmounted(() => unlisten?.());
     <h2>{{ t("About") }}</h2>
     <p class="line">
       <strong>LazyPoe2 {{ version }}</strong>
-      <span class="muted">{{ t(" · free and open source (GPL-3.0) · it only reads the clipboard, Client.txt and public APIs") }}</span>
+      <span v-if="linux" class="muted"> · GPL-3.0 · Gear stays on this computer.</span>
+      <span v-else class="muted">{{ t(" · free and open source (GPL-3.0) · it only reads the clipboard, Client.txt and public APIs") }}</span>
     </p>
 
-    <div class="row">
+    <div v-if="linux">
+      <p class="muted">KDE Wayland edition. Rebuild from the Linux fork for app updates. Mod data comes from the original project. Enabled currency prices come from poe.ninja.</p>
+      <div class="row">
+        <button @click="openUrl('https://github.com/andyanthoine/LazyPoe2')">Original project by andyanthoine</button>
+        <button @click="openUrl(DONATE_URL)">Support the original author</button>
+      </div>
+    </div>
+    <div v-else class="row">
       <button :disabled="updateState.checking" @click="checkForUpdate(true)">
         {{ t(updateState.checking ? "Checking…" : "Check for updates") }}
       </button>
@@ -102,7 +111,7 @@ onUnmounted(() => unlisten?.());
       <button @click="openLog">{{ t("Open the log") }}</button>
     </div>
 
-    <div v-if="!supporter" class="donate">
+    <div v-if="!supporter && !linux" class="donate">
       <p>
         {{
           t(

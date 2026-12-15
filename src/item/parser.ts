@@ -22,6 +22,8 @@ export interface ParsedMod {
 export type GameLanguage = "en" | "fr";
 
 export interface ParsedItem {
+  /** Original copy including equipment requirements, retained only in memory. */
+  raw?: string;
   /** Language of the game client that copied the item. */
   language?: GameLanguage;
   /** Item class as shown in game (in the game's language). */
@@ -150,6 +152,7 @@ export function parseItem(text: string): ParsedItem | null {
 
   const nameLines = header.filter((l) => !labels.itemClass.test(l) && !labels.rarity.test(l));
   const item: ParsedItem = {
+    raw: text,
     language,
     itemClassLabel: itemClass,
     itemClass,

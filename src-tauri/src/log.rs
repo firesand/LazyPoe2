@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use std::sync::{Mutex, OnceLock};
 
 use tauri::{AppHandle, Manager};
+#[cfg(windows)]
 use windows::Win32::System::SystemInformation::GetLocalTime;
 
 /// Past this size, the log is renamed to lazypoe2.old.log and a new one starts.
@@ -32,6 +33,15 @@ pub fn path() -> Option<&'static PathBuf> {
     PATH.get()
 }
 
+#[cfg(target_os = "linux")]
+fn timestamp() -> String {
+    gtk::glib::DateTime::now_local()
+        .and_then(|dt| dt.format("%Y-%m-%d %H:%M:%S"))
+        .map(|value| value.to_string())
+        .unwrap_or_default()
+}
+
+#[cfg(windows)]
 fn timestamp() -> String {
     // SAFETY: plain Win32 call, no arguments.
     let t = unsafe { GetLocalTime() };

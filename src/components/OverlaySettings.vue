@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // How the overlay looks: text size, background opacity and which parts of the item view it shows.
+import { linux } from "../kde";
 import { onMounted, onUnmounted, ref } from "vue";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { DEFAULT_TEXT_COLORS, getSettings, ITEM_SECTIONS, saveSettings, type ItemSection, type Settings } from "../settings";
@@ -87,6 +88,7 @@ onUnmounted(() => unlisten?.());
       />
       <span class="value">{{ percent(settings.overlay.opacity) }}</span>
     </label>
+    <template v-if="!linux">
     <p class="help">{{ t("You can also resize a pinned overlay with the mouse: the text size follows.") }}</p>
 
     <p class="name sections-title">{{ t("When the overlay is too tall for the game window") }}</p>
@@ -99,6 +101,7 @@ onUnmounted(() => unlisten?.());
       {{ t("One column: keep the width and scroll") }}
     </label>
 
+    </template>
     <p class="name sections-title">{{ t("Text colours") }}</p>
     <div class="colors">
       <label v-for="row in COLOR_ROWS" :key="row.key" class="color">

@@ -1,123 +1,77 @@
-<p align="center">
-  <img src="src-tauri/icons/128x128.png" width="96" alt="LazyPoe2 icon">
-</p>
+# LazyPoe2 for KDE Wayland
 
-<h1 align="center">LazyPoe2</h1>
+A native Linux edition of [andyanthoine’s LazyPoe2](https://github.com/andyanthoine/LazyPoe2) for Path of Exile 2 running through Proton. It retains the original crafting browser and adds local gear comparisons for a physical sword build. Based on upstream 0.3.3. Distributed under the [GNU GPL v3](LICENSE).
 
-<p align="center">
-  <b>A crafting overlay for Path of Exile 2: hover an item, press a key, and see its tiers, its free affixes and what every currency can still add.</b>
-</p>
+**Hover an item in the game and press Ctrl+Alt+C.** PoE2 copies the advanced item text. LazyPoe2 compares it with your saved equipment and shows a panel over the game. No modification of Steam, the game directory or the Wine prefix is needed.
 
-<p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Windows%2010%20%2F%2011-4C8DFF?style=for-the-badge&logo=windows" alt="Download"></a>
-  &nbsp;
-  <a href="https://paypal.me/ANTHOINEAndy"><img src="https://img.shields.io/badge/Donate-PayPal-FF6E8C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal"></a>
-</p>
+## Install on Plasma 6
 
-<p align="center">
-  <sub>Free and open source (GPL-3.0) · English and French · inspired by Exiled Exchange 2 · a small donation of any amount removes the donate bar (<a href="#support-the-project-">how</a>)</sub>
-</p>
+Build with a current Rust toolchain supporting edition 2024, a C/C++ compiler, Node.js 22.12+ or newer, npm, pkg-config and the development files for GTK 3, WebKitGTK 4.1, GTK Layer Shell and AppIndicator. Enable KDE’s Clipboard widget (Klipper).
 
-<p align="center">
-  <img src="docs/overlay-exalted.png" width="420" alt="The overlay on a rare crossbow: its tiers, and what an Exalted Orb can add, with the chance of each mod">
-</p>
+On Gentoo the relevant library packages include `x11-libs/gtk+:3`, `net-libs/webkit-gtk` providing `webkit2gtk-4.1`, `gui-libs/gtk-layer-shell` and `dev-libs/libayatana-appindicator`. The installer checks the library interfaces before building.
 
----
-
-## Screenshots
-
-| Exalted Orb on a rare crossbow | Chaos Orb: the mod lists turn red | Regal Orb on a magic sword |
-|:---:|:---:|:---:|
-| <img src="docs/overlay-exalted.png" width="260" alt="Exalted Orb"> | <img src="docs/overlay-chaos.png" width="260" alt="Chaos Orb"> | <img src="docs/overlay-regal.png" width="260" alt="Regal Orb"> |
-
-| Main window | Options |
-|:---:|:---:|
-| <img src="docs/main-window.png" width="400" alt="Main window"> | <img src="docs/options.png" width="400" alt="Options"> |
-
-## Safe to use
-
-LazyPoe2 follows Grinding Gear Games' rules for third-party tools:
-
-- it **never reads or writes the game's memory**, injects nothing and doesn't touch network traffic;
-- **one key press = at most one action in the game** (the item copy), no macro, no automation;
-- it only uses the **clipboard** (the game's own item copy), the **Client.txt** log file (read only) and **public APIs**.
-
-## Features
-
-- 🔍 **Mod check** — hover an item and press **Alt + V**: prefixes and suffixes with their tier, free affix slots, and every mod that can still roll, with its tier range at the item's level. Hover a line to see every tier.
-- ⚔️ **Weapon DPS** — total, physical, elemental and chaos DPS of a weapon, and its physical DPS at 20% quality.
-- 🎲 **Mod chances** *(experimental)* — the chance of each possible mod, from the real spawn weights, and the odds of each tier on hover.
-- 🟥 **Destructive crafts in red** — when the listed mods come at the cost of existing ones (Chaos Orb, Annulment, Alchemy on a Magic item, an essence or a bone on a full Rare), the list title turns red.
-- 🪙 **Currencies** — a side bar with the basic orbs (Transmutation, Augmentation, Regal, Alchemy, Exalted, Chaos) and the others (Divine, Annulment, Fracturing, Vaal). Tick some and the lists show only what they can add; Greater and Perfect versions filter by modifier level.
-- 💎 **Essences** — the essences usable on the item and the modifier each one guarantees.
-- 🦴 **Abyssal bones** — the desecrated modifiers (regular and Abyssal, ◆) the Well of Souls can offer for the item, without chances: their weights are not published.
-- 🔮 **Omens** — tick an omen (Sinistral, Dextral, Greater, the Abyssal lords'…) and the lists follow it.
-- 💰 **Currency prices** — a ticked currency shows its price from poe.ninja, in Exalted, Chaos and/or Divine Orbs, for the league you play (the current one by default).
-- 📌 **An overlay that stays out of the way** — it never takes the focus (the game's "mute in background" keeps the sound on), closes when you click elsewhere, move away or leave the game, and can be pinned, moved and resized. Its ⚙ button opens the options.
-- 🎨 **Make it yours** — text size, background opacity, text colours, and which parts of the overlay are shown.
-- ⌨️ **Every shortcut is configurable**, keyboard keys or mouse buttons, with modifiers.
-- 🧭 Equipment, jewels, flasks, charms, waystones and tablets.
-- ⬆️ **Updates in one click**, a log and a "Copy diagnostic info" button for bug reports.
-- 🇫🇷 **English and French** — the interface (⚙ Options → Language, Windows language by default), and items copied from a French game client.
-- 🪶 **Lives in the system tray**, starts with Windows if you want, opens from a hot corner or a shortcut, and only one copy runs at a time.
-- 🔄 **Up to date without new versions** — the mod data is refreshed every day and downloaded by the app.
-
-Mod data comes from [RePoE PoE2](https://repoe-fork.github.io/poe2/) (extracted from the game files), essences and mod spawn weights from [poe2db](https://poe2db.tw/) (read once a day by the data build, never by the app itself), French texts from [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2)'s data (MIT licence, built from the game and the official trade API).
-
-## Download
-
-Get the installer from the [**latest release**](../../releases/latest) (`LazyPoe2_x.y.z_x64-setup.exe`) and run it. No administrator rights needed.
-
-> **"Windows protected your PC"?** The installer isn't code-signed (certificates are expensive for a free tool). Click **More info → Run anyway**.
-
-## Getting started
-
-1. Start LazyPoe2: an icon appears in the system tray, near the clock. Click it to open the window, and the ⚙ button for the options (tick *Start with Windows* there).
-2. In Path of Exile 2, hover an item and press **Alt + V** (change it in the settings).
-3. Click the coin button in the overlay to show the currency bar, and tick the currencies you want to use.
-
-## FAQ
-
-**Does it send any data?** No personal data. LazyPoe2 only talks to GitHub, once a day: to check for a new version (turn it off in the options, under *About*) and to download the latest mod data. GitHub sees your IP address, like any visit to the site. Settings are stored in `%APPDATA%\com.lazypoe2.app`.
-
-**Are the mod chances exact?** They are the game's spawn weights as published by [poe2db](https://poe2db.tw/), so they are as good as that data. A few mods have no known weight (shown as **?**), and desecrated mods have none at all, so no chance is shown for abyssal bones. For a few item classes (swords, axes, daggers, claws, flails, traps, some shields) poe2db has no weights yet: the chances use the same mods' weights on other items, and the tooltip says so. Flasks, charms and jewels have none. It's marked experimental: turn it off in ⚙ Options → Experimental if you prefer.
-
-**Does it need an update after each game patch?** Usually not: the mod data is refreshed every day on this repository, and LazyPoe2 downloads it by itself (once a day). New versions of the app are only needed for new features.
-
-**How do I update it?** When a new version is out, a banner appears at the top of the main window: one click downloads it from this page's releases, checks its signature, installs it and restarts, keeping your settings.
-
-**Something went wrong, is there a log?** Yes: `lazypoe2.log` in `%LOCALAPPDATA%\com.lazypoe2.app\logs`. It stays on your PC and never grows past about 512 KB. Open it with **Open the log** in the settings. The easiest way to share it: **Copy diagnostic info**, then paste it in a [bug report](../../issues/new). It has your settings and the end of the log, but no donor name or code.
-
-**How do I uninstall it?** From Windows' *Installed apps*, then delete the `%APPDATA%\com.lazypoe2.app` folder if you want your settings gone too.
-
-## Feedback, bugs and ideas 💬
-
-- 🐞 **Found a bug?** [Report it here](../../issues/new), with the diagnostic info if you can.
-- 💡 **Have an idea?** [Suggest it](../../issues/new).
-- 💬 **Questions, or just want to share a craft?** Head to [Discussions](../../discussions).
-
-## Support the project 💛
-
-LazyPoe2 is free, with no ads and no tracking. If it saves you time, you can [**make a donation with PayPal**](https://paypal.me/ANTHOINEAndy), any amount helps.
-
-**Removing the donate bar:** after a donation, you get a personal code by e-mail, at the address of your PayPal account. Click **♥ Support LazyPoe2 → I have a code** at the bottom of the window (or ⚙ Options → *About*), and enter that e-mail and the code. The bar disappears for good.
-
-Never post your e-mail or payment details in a public issue: if your code doesn't arrive, open an issue with only your first name and the date of the donation.
-
-## Building from source
-
-Needs [Node.js](https://nodejs.org/) and [Rust](https://rustup.rs/).
-
-```
-npm install
-npm run tauri dev      # development
-npm test               # tests
-npm run data           # refresh the mod data from RePoE and poe2db
-npm run tauri build    # installer
+```sh
+git clone -b linux-wayland https://github.com/firesand/LazyPoe2.git
+cd LazyPoe2
+./scripts/install-kde.sh
 ```
 
-Builds made from the public source use a placeholder key for donor codes, so codes only work in the official releases.
+Start **LazyPoe2** from the KDE application launcher. The installer writes the native executable to `~/.local/bin/lazypoe2` and installs a menu entry and icon under the user's XDG data directory. Closing the dashboard leaves it in the system tray. Quit from the tray before updating with the same script. Login autostart is optional in Options.
 
-## Licence
+The [original Windows instructions](README.windows.md) cover the upstream release. The Windows binary updater is inactive on Linux.
 
-[GPL-3.0](LICENSE). Path of Exile is a trademark of Grinding Gear Games; LazyPoe2 isn't affiliated with or endorsed by them.
+## Set up gear comparisons
+
+1. Open **Edit totals**. Enter your level and character sheet totals with each set active. Use uncapped resistances where available. Leave missing values blank. The minimums protect attributes used by your skills and supports, and Spirit used by persistent buffs.
+2. Copy each equipped item. Choose the correct hand or ring, then **Save as equipped** and **Confirm save**. The first entry for a slot records an already worn item and preserves the existing totals.
+3. Inspect a new item. Set I uses a two-handed sword. Set II compares a one-handed sword with either hand separately. Armour, jewellery and other shared slots affect both sets.
+4. Check the average physical hit and physical DPS, losses in attributes or resistances, and equipment, level and Spirit warnings. **All changes & rolls** expands compact results. A blocked item can be inspected but cannot replace a saved slot.
+5. If you change gear in PoE2, save that item in the corresponding slot. Check the estimated totals after swaps and update them as you level. The app never equips items or spends currency.
+
+**Crafting advice** uses the base type, rarity, item level, open affixes, existing modifiers, build priorities and the comparison. The suggested orb adds a random modifier. Estimates cover any eligible tier of each displayed family. Some sword weights are borrowed from other bases and missing weights can bias the result. Turn off experimental chances in Options to hide percentages.
+
+These comparisons model tracked flat stats and the individual weapon's displayed damage. They cannot predict complete skill or bleed DPS, unique interactions, passive multipliers or the value of a trade. Character data is a local snapshot. The copy parser supports English and French items. The new Linux and gear panels are in English.
+
+## Desktop controls
+
+| Action | Effect |
+| --- | --- |
+| Ctrl+Alt+C in PoE2 | Advanced copy with affix information for crafting |
+| Ctrl+C in PoE2 | Simple copy with fewer details |
+| Currency | Show selectable crafting currencies and their effects |
+| Pin / × | Keep the overlay visible or dismiss it. Otherwise it closes after 18 seconds away from the panel. |
+| Dashboard | Open the full comparison and editable profile |
+| Options | Choose a monitor and left or right edge, opacity, text size, price settings and automatic checks |
+
+The panel uses the [Wayland overlay layer](https://wmww.github.io/gtk-layer-shell/) with keyboard interaction disabled. The game keeps keyboard input. The mouse can interact with the panel. Use the dashboard to type.
+
+KDE launcher actions are also available from the command line. You can assign one to a KDE shortcut in System Settings.
+
+```sh
+~/.local/bin/lazypoe2 --demo      # Try a sample sword
+~/.local/bin/lazypoe2 --inspect   # Read the current copied item once
+~/.local/bin/lazypoe2 --hide      # Dismiss the overlay
+~/.local/bin/lazypoe2 --tray      # Start in the tray
+~/.local/bin/lazypoe2 --quit      # Exit
+```
+
+## Privacy and troubleshooting
+
+- The default mode listens for Klipper change signals and checks Linux process names for a running Path of Exile client. While a matching process runs, the app reads the current clipboard text on changes, including copies from other programs. It discards text that fails the item check. No clipboard history is requested. The app sends no keyboard or mouse events to the game.
+- **Manual only** turns off automatic reads. Use **Inspect clipboard** or paste in the dashboard. Use **Whenever LazyPoe2 is open** if a custom Proton launcher changes the process name. This mode checks all new clipboard text while the app runs.
+- If copying the same item twice produces no new notification, use **Inspect clipboard**. If Klipper is disabled, use the manual paste field. Without layer-shell support the dashboard still works.
+- The profile and previous save are `gear.json` and `gear.backup.json` under `~/.config/io.github.firesand.LazyPoe2/` by default. The profile contains selected gear stats. Clipboard text and profiles stay local. Public data requests go to the upstream GitHub repository for mod data and to poe.ninja for enabled price lookups.
+- The application log is normally `~/.local/share/io.github.firesand.LazyPoe2/logs/lazypoe2.log`. If diagnostics are needed, review them before sharing.
+
+## Verification
+
+```sh
+npm test
+npm run build
+cd src-tauri
+cargo fmt --all --check
+cargo clippy --locked --all-targets --features tauri/custom-protocol -- -D warnings
+cargo test --locked --features tauri/custom-protocol
+```
+
+The extra live price test uses `cargo test --locked --features tauri/custom-protocol -- --ignored`. For an integration check, open the sample sword, dismiss the panel, and copy a different item through Proton. Confirm that the toolbar returns, the new item replaces the previous one and typing still goes to the foreground application.

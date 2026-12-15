@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Startup and how to open the LazyPoe2 window: hot corner (the shortcut is in the Shortcuts section).
+import { linux } from "../kde";
 import { onMounted, onUnmounted, ref } from "vue";
 import { disable, enable, isEnabled } from "@tauri-apps/plugin-autostart";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
@@ -50,7 +51,7 @@ onUnmounted(() => unlisten?.());
   <section v-if="settings" class="window-settings">
     <h2>{{ t("Language") }}</h2>
     <select class="language" :value="settings.language" @change="setLanguage">
-      <option value="auto">{{ t("Automatic (Windows language)") }}</option>
+      <option value="auto">{{ linux ? "Automatic" : t("Automatic (Windows language)") }}</option>
       <option value="en">English</option>
       <option value="fr">Français</option>
     </select>
@@ -60,10 +61,11 @@ onUnmounted(() => unlisten?.());
     <label class="check startup">
       <input type="checkbox" :checked="autostart" @change="toggleAutostart" />
       <span>
-        <span class="name">{{ t("Start with Windows") }}</span>
+        <span class="name">{{ linux ? "Start in the tray when you log in" : t("Start with Windows") }}</span>
         <span class="help">{{ t("LazyPoe2 waits in the tray, ready when you start the game.") }}</span>
       </span>
     </label>
+    <template v-if="!linux">
     <label class="check">
       <input type="checkbox" :checked="settings.hotCorner.enabled" @change="update({ enabled: !settings.hotCorner.enabled })" />
       <span>
@@ -87,6 +89,7 @@ onUnmounted(() => unlisten?.());
       </label>
     </div>
     <p class="help">{{ t("You can also set a shortcut to open the window, under Shortcuts, or click the tray icon.") }}</p>
+    </template>
   </section>
 </template>
 
